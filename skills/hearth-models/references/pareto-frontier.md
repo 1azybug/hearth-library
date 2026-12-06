@@ -2,7 +2,7 @@
 
 > **核心概念**：同一任务下，帕累托前沿由「**质量上限（最强天花板）**」「**甜点平衡（主力高质高效）**」「**成本/速度前沿（最省最快）**」三档构成——没有绝对全能的单一模型，按任务选对前沿点才能收益最大化。
 >
-> - 本文件 100% 收录**可公开**的官方定价、型号定位与围炉公开使用观察；型号发布年表与传闻澄清见 [`../news/2026-h2-ai-catchup.md`](../news/2026-h2-ai-catchup.md)，各家风格印象总表见 [`README.md`](README.md)。
+> - 本文件 100% 收录**可公开**的官方定价、型号定位与围炉公开使用观察；型号发布年表与传闻澄清见 [`../../../news/2026-h2-ai-catchup.md`](../../../news/2026-h2-ai-catchup.md)，各家风格印象总表见 [`README.md`](README.md)。
 > - 一手评测数字、样本条件与来源链接见 [`benchmarks-and-evidence.md`](benchmarks-and-evidence.md)，模型翻车与边界记录见 [`failures-and-limits.md`](failures-and-limits.md)，B 站视频取证与视觉分工校准见 [`bilibili-eval-playbook.md`](bilibili-eval-playbook.md)。
 > - 涉及外发/公开引用时，仅保留本公开目录内容，勿混入内部协作细则。
 

@@ -16,7 +16,9 @@
 | `hearth-ai-niang` | [`hearth-ai-niang/SKILL.md`](hearth-ai-niang/SKILL.md) | AI 娘社区人设、昵称与梗图来源、二创参考口径与立绘授权边界 | [`../ai-niang/`](../ai-niang/README.md)、[`../trends/README.md`](../trends/README.md) |
 | `hearth-catchup` | [`hearth-catchup/SKILL.md`](hearth-catchup/SKILL.md) | 2026 下半年 AI 圈大事件速览、传闻澄清与最新社区风向 | [`../news/2026-h2-ai-catchup.md`](../news/2026-h2-ai-catchup.md)、[`../trends/README.md`](../trends/README.md) |
 | `hearth-harnesses` | [`hearth-harnesses/SKILL.md`](hearth-harnesses/SKILL.md) | Agent Harness 通用架构对比、选型原则与「怎么查、怎么验」实测验证清单 | [`../harnesses/README.md`](../harnesses/README.md) |
-| `hearth-captain` | [`hearth-captain/SKILL.md`](hearth-captain/SKILL.md) | 围炉队长调度（女仆长四件套主入口）：对齐意图、拆活选人、写简报、等回报、验收与额度闸门 | 通用流程内嵌（配合 `grilling`、`domain-modeling`、`hearth-models` 使用） |
+| `hearth-captain` | [`hearth-captain/SKILL.md`](hearth-captain/SKILL.md) | 围炉队长调度（女仆长四件套主入口）：对齐意图、拆活选人、写简报、等回报、验收、额度与刷新 | 通用流程内嵌（配合 `grilling`、`domain-modeling`、`hearth-models` 使用） |
+| `hearth-collab` | [`hearth-collab/SKILL.md`](hearth-collab/SKILL.md) | 围炉跨 Harness 通用协作入门、群聊与消息纪律、跨家拉人场景与防踩坑清单 | 通用流程内嵌 |
+| `hearth-rootcause` | [`hearth-rootcause/SKILL.md`](hearth-rootcause/SKILL.md) | 多 Agent 查因项目规范（开局十分钟、假设账本、实验三行、复核与额度控制） | [`hearth-rootcause/references/case-g5.md`](hearth-rootcause/references/case-g5.md)、[`hearth-rootcause/references/models-observed.md`](hearth-rootcause/references/models-observed.md) |
 | `grilling` | [`grilling/SKILL.md`](grilling/SKILL.md) | 方案拷问与边界对齐（女仆长四件套之一，原样收录 Matt Pocock MIT 版，在围炉中配合 `card` 使用） | 来源：`mattpocock-skills`（MIT License，含 `LICENSE`） |
 | `domain-modeling` | [`domain-modeling/SKILL.md`](domain-modeling/SKILL.md) | 领域建模、术语表与共识落档（女仆长四件套之一，原样收录 Matt Pocock MIT 版） | 来源：`mattpocock-skills`（MIT License，含 `LICENSE`） |
 
@@ -61,12 +63,13 @@ REPO="<path-to-hearth-library>/skills"
 TARGET="$HOME/.codex/skills"   # 按需替换为 ~/.claude/skills、~/.gemini/config/skills 或 ~/.dsh/skills
 mkdir -p "$TARGET"
 
-# 推荐：符号链接各 skill 子目录（随仓库同步更新）
-for d in "$REPO"/hearth-*; do
+# 推荐：符号链接各 skill 子目录（随仓库同步更新，含队长依赖的 grilling 与 domain-modeling）
+for d in "$REPO"/hearth-* "$REPO"/grilling "$REPO"/domain-modeling; do
   [ -d "$d" ] && ln -sfn "$d" "$TARGET/$(basename "$d")"
 done
 
 # 若需跨文件系统隔离，也可改用 cp -r "$d" "$TARGET/"
+# 注：hearth-ai-niang / hearth-catchup / hearth-harnesses / hearth-tips 的延伸正文位于本仓库根目录，实体复制模式下需保留完整仓库目录供按需查阅。
 ```
 
 > **提示**：在 Windows 上，通过 Junction 或符号链接挂载到全局技能目录后，直接按逻辑路径拼接 `../../models/...` 会先折叠 `..` 而落回全局配置目录；读取正文时应先解析该技能目录的真实物理路径（如 PowerShell `((Get-Item <skill_dir>).Target | Select-Object -First 1)`、Node `fs.realpathSync`、Python `os.path.realpath` 或 POSIX `realpath`），再从上两级仓库根目录拼接相对路径打开。此外，部分客户端在 Windows 上会跳过 Junction/符号链接扫描，此时应采用实体目录复制模式，并在资料库更新时同步覆写对应技能目录。
